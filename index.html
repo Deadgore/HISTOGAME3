@@ -815,9 +815,8 @@
       );
     }
   </script>
-  <script src="script.js"></script>
+<script src="script.js"></script>
   <script>
-    // Asegurar rutas relativas para las imágenes 2, 3 y 4 del tour en GitHub Pages
     window.tourPagesData = {
       1: {
         title: "Bienvenido a HistoGame",
@@ -846,24 +845,25 @@
       }
     };
 
-    function updateTourDOM() {
+    if (typeof currentTourPage === "undefined") {
+      var currentTourPage = 1;
+    }
+
+    function renderTourPageNow() {
       const page = window.tourPagesData[currentTourPage];
       const contentView = document.getElementById("tour-content-view");
-      if (!page || !contentView) return;
+      if (!page) return;
 
-      contentView.style.opacity = 0;
-      contentView.style.transform = "translateY(5px)";
+      document.getElementById("tour-title").innerText = page.title;
+      document.getElementById("tour-text").innerHTML = page.text;
+      document.getElementById("tour-img").src = page.img;
+      document.getElementById("tour-progress").innerText = `Página ${currentTourPage} de 5`;
 
-      setTimeout(() => {
-        document.getElementById("tour-title").innerText = page.title;
-        document.getElementById("tour-text").innerHTML = page.text;
-        document.getElementById("tour-img").src = page.img;
-        document.getElementById("tour-progress").innerText = `Página ${currentTourPage} de 5`;
+      const btnPrev = document.getElementById("btn-tour-prev");
+      const btnNext = document.getElementById("btn-tour-next");
+      const btnSkip = document.getElementById("btn-tour-skip");
 
-        const btnPrev = document.getElementById("btn-tour-prev");
-        const btnNext = document.getElementById("btn-tour-next");
-        const btnSkip = document.getElementById("btn-tour-skip");
-
+      if (btnPrev && btnNext && btnSkip) {
         if (currentTourPage === 1) {
           btnPrev.disabled = true;
           btnNext.style.display = "inline-block";
@@ -877,19 +877,42 @@
           btnNext.style.display = "inline-block";
           btnSkip.innerText = "Omitir";
         }
+      }
 
-        contentView.style.opacity = 1;
+      if (contentView) {
+        contentView.style.opacity = "1";
         contentView.style.transform = "translateY(0)";
-      }, 180);
+      }
     }
 
-    // Mostrar la guía automáticamente al entrar a estudiante.html
-    window.addEventListener("load", () => {
-      if (typeof openHelpModal === "function") {
-        openHelpModal();
+    function updateTourDOM() {
+      renderTourPageNow();
+    }
+
+    function openHelpModal() {
+      currentTourPage = 1;
+      renderTourPageNow();
+      const modal = document.getElementById("helpModal");
+      if (modal) {
+        modal.classList.add("active");
+        modal.style.display = "flex";
       }
+    }
+
+    function closeHelpModal(event) {
+      const modal = document.getElementById("helpModal");
+      if (!modal) return;
+      if (!event || event.target === modal) {
+        modal.classList.remove("active");
+        modal.style.display = "none";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      openHelpModal();
     });
   </script>
+```[cite: 2, 4, 6]
 </body>
 </html>
 ```[cite: 2, 4]
